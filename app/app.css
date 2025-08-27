@@ -1,0 +1,213 @@
+/*
+ * New modern and clean theme for the website.
+ * This stylesheet completely overhauls the visual appearance
+ * by redefining the color palette, typography, spacing, and component styles.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * The @theme block defines the core color and font variables.
+ * These are used throughout the stylesheet to maintain consistency.
+ * The new palette is a professional mix of grays and a vibrant accent color.
+ */
+@theme {
+  --font-sans: "Mona Sans", ui-sans-serif, system-ui, sans-serif,
+  "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --color-dark-200: #6B7280; /* A soft, professional gray for secondary text */
+  --color-light-blue-100: #F3F4F6; /* A very light gray for gradients and backgrounds */
+  --color-light-blue-200: #E5E7EB; /* A slightly darker light gray for depth */
+
+  --color-badge-green: #D1FAE5; /* A light, soft green for success badges */
+  --color-badge-red: #FEE2E2; /* A light red for danger/warning badges */
+  --color-badge-yellow: #FEF3C7; /* A light yellow for caution badges */
+
+  --color-badge-green-text: #065F46; /* A dark green for text contrast */
+  --color-badge-red-text: #991B1B; /* A dark red for text contrast */
+  --color-badge-yellow-text: #92400E; /* A dark yellow for text contrast */
+}
+
+/*
+ * Base styles for the entire page.
+ * The background is a clean white, and `main` is configured for a flexible,
+ * centered layout.
+ */
+html,
+body {
+  @apply bg-white text-gray-900;
+}
+
+main {
+  @apply min-h-screen pt-10 px-4 md:px-8;
+}
+
+/*
+ * Typography styles. `h1` and `h2` use a new, eye-catching gradient.
+ */
+h1 {
+  @apply text-5xl md:text-6xl text-gradient leading-tight tracking-[-2px] font-semibold;
+}
+
+h2 {
+  @apply text-xl md:text-3xl text-gray-700;
+}
+
+label {
+  @apply text-gray-700 font-medium;
+}
+
+/*
+ * Form element styles.
+ * Inputs and textareas have a subtle shadow for depth and a light background.
+ */
+input {
+  @apply w-full p-3 md:p-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white;
+}
+
+textarea {
+  @apply w-full p-3 md:p-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white;
+}
+
+form {
+  @apply flex flex-col items-start gap-6 w-full;
+}
+
+/*
+ * The @layer components section defines reusable UI elements.
+ * Each component is redesigned with the new aesthetic in mind.
+ */
+@layer components {
+  /* A subtle gradient for titles and headers */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600;
+  }
+  
+  /* A soft, bordered container with a light background gradient */
+  .gradient-border {
+    @apply bg-gradient-to-b from-light-blue-100 to-light-blue-200 p-4 rounded-2xl border border-gray-200;
+  }
+
+  /* A primary action button with a solid color and subtle hover effect */
+  .primary-button {
+    @apply bg-blue-600 text-white rounded-full px-6 py-3 font-semibold cursor-pointer w-full text-center transition-transform hover:scale-105;
+  }
+
+  /* Navigation bar with a clean, border-based separator */
+  .resume-nav {
+    @apply flex flex-row justify-between items-center py-4 border-b border-gray-200;
+  }
+
+  /* A summary section with well-defined categories */
+  .resume-summary {
+    @apply flex flex-row flex-wrap justify-center p-4 gap-4;
+    .category {
+      @apply flex flex-row gap-2 items-center bg-gray-50 rounded-lg p-3 w-full justify-between border border-gray-200;
+    }
+  }
+
+  /* A simple, clean back button */
+  .back-button {
+    @apply flex flex-row items-center gap-2 border border-gray-300 rounded-full px-4 py-2 shadow-sm text-gray-600 hover:bg-gray-100 transition-colors;
+  }
+
+  /* A prominent button for authentication pages */
+  .auth-button {
+    @apply bg-blue-600 text-white rounded-full py-4 px-8 cursor-pointer w-[600px] max-md:w-full text-xl md:text-3xl font-semibold text-center hover:bg-blue-700 transition-colors;
+  }
+
+  /* Main section for page content */
+  .main-section {
+    @apply flex flex-col items-center gap-12 pt-12 mx-auto max-w-7xl pb-10;
+  }
+
+  /* Page heading section with alignment and max-width */
+  .page-heading {
+    @apply flex flex-col items-center gap-4 max-w-4xl text-center;
+  }
+
+  /* Responsive grid for resume cards */
+  .resumes-section {
+    @apply grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full;
+  }
+
+  /* The card component with rounded corners and a border */
+  .resume-card {
+    @apply flex flex-col gap-6 h-auto w-full bg-white rounded-2xl p-6 border border-gray-200 shadow-md;
+  }
+
+  /* Card header with flexible alignment */
+  .resume-card-header {
+    @apply flex flex-col sm:flex-row gap-4 justify-between items-center;
+  }
+
+  /* A dedicated section for feedback */
+  .feedback-section {
+    @apply flex flex-col gap-6 w-full lg:w-1/2 px-4 py-6;
+  }
+
+  /* Navigation bar with a floating, centered look */
+  .navbar {
+    @apply flex flex-row justify-between items-center bg-white rounded-full p-4 w-full px-6 md:px-10 max-w-[1200px] mx-auto shadow-lg;
+  }
+
+  /* A small badge component for scores or labels */
+  .score-badge {
+    @apply flex flex-row items-center justify-center py-1 px-3 gap-2 rounded-full;
+  }
+
+  /* Container for a form's input elements */
+  .form-div {
+    @apply flex flex-col gap-2 w-full items-start;
+  }
+
+  /* The drag-and-drop area for file uploads */
+  .uplader-drag-area {
+    @apply relative p-8 text-center transition-all duration-300 cursor-pointer bg-gray-50 rounded-2xl min-h-[160px] border-2 border-dashed border-gray-300;
+  }
+
+  /* The container for a selected file entry */
+  .uploader-selected-file {
+    @apply flex items-center justify-between p-3 bg-gray-100 rounded-xl border border-gray-200;
+  }
+}
+
+/*
+ * Utility classes for backgrounds, gradients, and shadows.
+ * These are the core design elements.
+ */
+@utility bg-gradient {
+  background: linear-gradient(to bottom, #F3F4F6 60%, #E5E7EB);
+}
+
+@utility text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600;
+}
+
+@utility gradient-hover {
+  @apply bg-gradient-to-b from-light-blue-100 to-light-blue-200;
+}
+
+@utility primary-gradient {
+  background: linear-gradient(to bottom, #3B82F6, #2563EB);
+  box-shadow: 0px 8px 16px rgba(59, 130, 246, 0.2);
+}
+
+@utility primary-gradient-hover {
+  background: linear-gradient(to bottom, #2563EB, #1D4ED8);
+}
+
+@utility inset-shadow {
+  box-shadow: inset 0 0 8px 0 rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
